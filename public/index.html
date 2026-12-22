@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161936">
+  <title>Peach Arena</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div class="vignette"></div>
+  <div id="lobby" class="overlay">
+    <div class="lobby-card">
+      <div class="eyebrow"><span class="spark">✦</span> A LITTLE MULTIPLAYER MAYHEM</div>
+      <h1>PEACH<span>ARENA</span><i>®</i></h1>
+      <p class="intro">Big shots. Good friends.<br><strong>Zero serious business.</strong></p>
+      <div class="divider"></div>
+      <label for="name">YOUR NICKNAME</label>
+      <input id="name" maxlength="18" placeholder="Pick a name" autocomplete="nickname">
+      <label for="room">ROOM CODE <span>— optional when creating</span></label>
+      <input id="room" maxlength="5" placeholder="e.g. PEACH" autocomplete="off" spellcheck="false">
+      <div class="buttons">
+        <button id="create" class="primary">Create room <span>↗</span></button>
+        <button id="join" class="secondary">Join room <span>→</span></button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <div class="controls"><div><b>W A S D</b><span>MOVE</span></div><div><b>MOUSE</b><span>LOOK</span></div><div><b>CLICK</b><span>SHOOT</span></div></div>
+      <p class="note">Desktop browser recommended · up to 8 players</p>
+    </div>
+    <div class="lobby-footer">BUILT FOR FRIENDLY FIRE <span>✦</span> NOT SERIOUS FIGHTS</div>
+  </div>
+  <div id="hud" hidden>
+    <header class="topbar">
+      <div class="brand">PEACH<span>ARENA</span><small>✦</small></div>
+      <div class="objective"><span class="live-dot"></span> FRIENDLY FREE-FOR-ALL <small>3 hits to tag · unlimited respawns</small></div>
+      <div class="room-badge"><span>ROOM</span><strong id="room-code"></strong><button id="copy">COPY INVITE ↗</button></div>
+    </header>
+    <div class="crosshair"><i></i><i></i></div>
+    <div id="hit-marker">✕</div>
+    <div id="toast" aria-live="polite"></div>
+    <aside class="scoreboard"><div class="panel-title">THE LINEUP <span>✦</span></div><div id="scores"></div><div class="score-caption">MOST TAGS WINS BRAGGING RIGHTS</div></aside>
+    <div class="bottom">
+      <div class="health-card"><span>YOUR ENERGY</span><div class="health-row"><strong id="health-number">100</strong><span> / 100</span></div><div class="health-track"><div id="health-fill"></div></div></div>
+      <div class="bottom-tip">WASD <span>MOVE</span> &nbsp; MOUSE <span>AIM</span> &nbsp; HOLD CLICK <span>SHOOT</span> &nbsp; ESC <span>PAUSE</span></div>
+      <button id="leave">LEAVE ROOM ↗</button>
+    </div>
+    <div id="focus" class="focus"><div><div class="focus-icon">✳</div><h2>READY TO PLAY?</h2><p>Click below to capture your mouse and jump in.</p><button id="capture" class="primary">Let's go <span>↗</span></button><small>Press Esc anytime to release your mouse.</small></div></div>
+    <div id="respawn" class="respawn" hidden><div><span>THAT'S A TAG!</span><h2>BACK IN <b id="countdown">3</b></h2><p>Take a breath. You're not done yet.</p></div></div>
+  </div>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
